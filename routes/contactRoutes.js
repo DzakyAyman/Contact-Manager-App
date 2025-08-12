@@ -7,9 +7,10 @@ const {
   updateContact,
   deleteContact,
 } = require("../controllers/contactController");
+const validateToken = require("../middlewares/validateToken");
 
+router.use(validateToken);
 router.route("/").get(getContact).post(createContact);
-
 router
   .route("/:id")
   .get(detailContact)
